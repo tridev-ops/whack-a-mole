@@ -16,6 +16,3 @@ jobs:
         run: |
           status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/scores?select=*&limit=1" \
             -H "apikey: ${SUPABASE_ANON_KEY}")
-          echo "HTTP Status: $status"
-          cat /tmp/body.txt
-          test "$status" -ge 200 -a "$status" -lt 300

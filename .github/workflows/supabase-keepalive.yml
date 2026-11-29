@@ -12,8 +12,10 @@ jobs:
       - name: Ping Supabase REST endpoint
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          curl -fsSL -X GET "${SUPABASE_URL}/rest/v1/" \
-            -H "apikey: ${SUPABASE_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_KEY}" > /dev/null
+          status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/" \
+            -H "apikey: ${SUPABASE_ANON_KEY}")
+          echo "HTTP Status: $status"
+          cat /tmp/body.txt
+          test "$status" -ge 200 -a "$status" -lt 300

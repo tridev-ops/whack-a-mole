@@ -14,5 +14,5 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          status=$(curl -sS -o /tmp/body.txt -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/scores?select=*&limit=1" \
-            -H "apikey: ${SUPABASE_ANON_KEY}")
+          curl -fsSL -X GET "${SUPABASE_URL}/rest/v1/scores?select=*&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" > /dev/null
